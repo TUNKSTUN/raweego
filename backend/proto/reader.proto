@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package reader.v1;
+
+option go_package = "github.com/raweego/backend/internal/gen;gen";
+
+service ReaderService {
+  // Fetches the structural map (Chapters, Lines) of the PDF
+  rpc GetDocumentStructure (DocumentRequest) returns (DocumentStructure) {}
+  
+  // Streams text lines or audio for client-side TTS or playback
+  rpc StreamDocumentText (StreamRequest) returns (stream TextLine) {}
+  
+  // Syncs the user's reading position back to the server
+  rpc SyncReadingState (SyncStateRequest) returns (SyncStateResponse) {}
+}
+
+message DocumentRequest {
+  string document_id = 1;
+  string user_id = 2;
+}
+
+message DocumentStructure {
+  string document_id = 1;
+  repeated Chapter chapters = 2;
+}
+
+message Chapter {
+  string chapter_id = 1;
+  string title = 2;
+  repeated Line lines = 3;
+}
+
+message Line {
+  int32 index = 1;
+  string content = 2;
+}
+
+message StreamRequest {
+  string document_id = 1;
+  string user_id = 2;
+  string chapter_id = 3;
+  int32 start_line_index = 4;
+}
+
+message TextLine {
+  int32 index = 1;
+  string content = 2;
+  bool requires_tts = 3; // True if the Android client should synthesize this
+}
+
+message SyncStateRequest {
+  string document_id = 1;
+  string user_id = 2;
+  string current_chapter_id = 3;
+  int32 current_line_index = 4;
+}
+
+message SyncStateResponse {
+  bool success = 1;
+  string message = 2;
+}

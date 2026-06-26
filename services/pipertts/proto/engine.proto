@@ -1,0 +1,71 @@
+syntax = "proto3";
+
+package engine.v1;
+
+option go_package = "github.com/raweego/backend/internal/gen;gen";
+
+// The NeuralEngineService is responsible for generating audio streams from text.
+service NeuralEngineService {
+  // Generates streaming audio from a text chunk.
+  // The server streams back audio chunks and word-level timings as soon as they are synthesized.
+  rpc SynthesizeAudio (SynthesizeRequest) returns (stream SynthesizeResponse) {}
+  
+  // Clones a user's voice based on a short audio sample.
+  // Returns a VoiceEmbedding that can be used in SynthesizeRequest.
+  rpc CloneVoice (CloneVoiceRequest) returns (CloneVoiceResponse) {}
+}
+
+message SynthesizeRequest {
+  // A unique identifier for the chunk being processed.
+  string chunk_id = 1;
+  
+  // The raw text or SSML to synthesize.
+  string text = 2;
+  
+  // The Voice Profile to use. This can be a pre-trained internal ID or a base64 encoded embedding.
+  string voice_id = 3;
+  
+  // Optional prosody settings.
+  float speed = 4;
+  float pitch = 5;
+  
+  // The desired output format (e.g., "opus", "mp3", "wav").
+  string output_format = 6;
+}
+
+message SynthesizeResponse {
+  // A chunk of the generated audio file.
+  bytes audio_chunk = 1;
+  
+  // Sequence number of the chunk, to ensure chronological ordering.
+  int32 sequence_number = 2;
+  
+  // Word-level or sentence-level timing information extracted during synthesis.
+  // Only sent when new timings are available for the current audio chunk.
+  repeated Timing timings = 3;
+}
+
+message Timing {
+  string text_segment = 1; // The word or sentence
+  int32 start_ms = 2;      // Start time in milliseconds relative to the chunk
+  int32 duration_ms = 3;   // Duration in milliseconds
+}
+
+message CloneVoiceRequest {
+  // Raw audio sample of the user's voice (e.g., 10 seconds of speech).
+  bytes audio_sample = 1;
+  
+  // The format of the uploaded audio (e.g., "wav", "m4a").
+  string format = 2;
+}
+
+message CloneVoiceResponse {
+  // A unique identifier for the newly cloned voice.
+  string voice_id = 1;
+  
+  // Whether the cloning was successful.
+  bool success = 2;
+  
+  // Optional error message if cloning failed.
+  string error_message = 3;
+}

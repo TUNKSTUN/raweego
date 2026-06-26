@@ -1,0 +1,16 @@
+# Piper TTS binary runtime (download separately via download_models.ps1)
+piper/
+
+# TTS voice model files (large binary files — download via download_models.ps1)
+models/
+
+# Python cache and venv
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# Test artifacts
+*.wav
+*.mp3

@@ -1,0 +1,17 @@
+version: v1
+plugins:
+  # Go compilation
+  - plugin: buf.build/protocolbuffers/go
+    out: ../internal/gen
+    opt: paths=source_relative
+  - plugin: buf.build/connectrpc/go
+    out: ../internal/gen
+    opt: paths=source_relative
+  
+  # TypeScript/React Native compilation
+  - plugin: buf.build/bufbuild/es:v1.10.0
+    out: ../../mobile/src/gen
+    opt: target=ts,import_extension=none
+  - plugin: buf.build/connectrpc/es:v1.6.1
+    out: ../../mobile/src/gen
+    opt: target=ts,import_extension=none

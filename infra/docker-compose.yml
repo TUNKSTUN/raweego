@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ../backend
+      dockerfile: ../infra/Dockerfile.backend
+    ports:
+      - "3000:3000"
+    env_file:
+      - ../backend/.env
+    restart: always
+
+# Note: Supabase should be set up via Supabase CLI or Supabase Cloud.
+# This docker-compose only handles the Go backend for local development.

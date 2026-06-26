@@ -1,0 +1,6 @@
+DROP TABLE IF EXISTS settings;
+DROP TABLE IF EXISTS bookmarks;
+DROP TABLE IF EXISTS reading_progress;
+DROP TABLE IF EXISTS document_sentences;
+DROP TABLE IF EXISTS documents;
+DROP TABLE IF EXISTS users;

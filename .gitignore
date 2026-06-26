@@ -1,0 +1,72 @@
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+Thumbs.db
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Temporary
+tmp/
+temp/
+
+# Node / JS
+node_modules/
+dist/
+build/
+.next/
+coverage/
+.react-router/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Go
+bin/
+obj/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Mobile (legacy React Native — project now uses android-app/ Kotlin)
+.expo/
+
+# Binaries / Large files
+ffmpeg/
+ffmpeg.zip
+*.pdf
+*.wav
+*.mp3
+*.opus
+
+# Test corpus (local only)
+backend/test_documents/
+
+# AI agent artifacts / scratch files
+step_*.txt
+*.recovered
+scratch_*.go
+scratch_*.py
+
+# Pnpm store
+.pnpm-store/

@@ -1,0 +1,49 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool
+*.out
+
+# Dependency directories
+/vendor/
+
+# Go workspace file
+go.work
+go.work.sum
+
+# Python Virtual Environments
+venv/
+.venv/
+env/
+.env/
+env.bak/
+venv.bak/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local scripts / tmp
+tmp/
+tmp.exe
+tmp_test.exe
+
+# Audio / binary test artifacts
+*.wav
+*.mp3
+*.opus
+
+# Swagger generated docs (regenerated at build time)
+docs/
+
+# Test document corpus (local dev only)
+test_documents/
