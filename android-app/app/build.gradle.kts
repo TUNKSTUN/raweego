@@ -81,7 +81,7 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended:1.6.0")
     
     // Supabase Auth (Upgraded to 3.x to fix Ktor 3.x runtime crashes)
-    implementation(platform("io.github.jan-tennert.supabase:bom:3.0.1"))
+    implementation(platform("io.github.jan-tennert.supabase:bom:3.6.0"))
     implementation("io.github.jan-tennert.supabase:auth-kt")
     implementation("io.github.jan-tennert.supabase:compose-auth")
     implementation("io.ktor:ktor-client-okhttp:3.0.1")
