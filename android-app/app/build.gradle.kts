@@ -78,7 +78,7 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.core:core-splashscreen:1.0.1")
     implementation("androidx.navigation:navigation-compose:2.7.7")
-    implementation("androidx.compose.material:material-icons-extended:1.6.0")
+    implementation("androidx.compose.material:material-icons-extended:1.7.8")
     
     // Supabase Auth (Upgraded to 3.x to fix Ktor 3.x runtime crashes)
     implementation(platform("io.github.jan-tennert.supabase:bom:3.0.1"))
