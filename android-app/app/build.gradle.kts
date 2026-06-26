@@ -131,7 +131,7 @@ dependencies {
     implementation("com.google.android.play:integrity:1.4.0")
 
     // Biometric
-    implementation("androidx.biometric:biometric:1.2.0-alpha05")
+    implementation("androidx.biometric:biometric:1.4.0-alpha07")
 
     // Play Services Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0")
