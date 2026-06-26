@@ -126,7 +126,7 @@ dependencies {
     implementation("com.jakewharton.timber:timber:5.0.1")
 
     // Runtime Protection & Integrity
-    implementation("com.scottyab:rootbeer-lib:0.1.0")
+    implementation("com.scottyab:rootbeer-lib:0.1.2")
     implementation("com.aheaditec.talsec.security:TalsecSecurity-Community:18.0.2")
     implementation("com.google.android.play:integrity:1.4.0")
 
